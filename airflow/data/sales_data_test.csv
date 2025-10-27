@@ -1,0 +1,6 @@
+﻿num,order_id,channel,ch_order_id,barcodes,attraction,product,price,ch_fee,channel_payout,wholesale_price,net,order_date,used_at,valid_date,name,phone,order_status,usage_status,agent,memo,upload_date
+41264,20250801_dO8cHwjOHmb6,Modustore,Moz21t9S,AAAAAAAaaaaa,D,25[D][모두]준성수기 종일권(7/1~8/31)@34,34000,8000,34000,25000,1000,2025-08-01 0:01,,2025-08-31,황시병,010-6386-5896,예약완료,미사용,시스템,정확성,2025-08-09
+41265,20250731_5n7MpKHeCfql,Tripjoy,TriJsDib,WLQu3fnL4BPY,B,25[B][조이]준성수기 종일권(7/1~8/31)@40,40000,4000,40000,35000,1000,2025-08-01 0:01,,2025-08-31,조이,010-1234-1234,예약완료,미사용,시스템,고유성,2025-08-09
+41266,20250801_Qp1PgIuducWn,Clicktrip,ClBYlDPe,WLWnvbIahrhp,B,25[B][클릭]준성수기 종일권(7/1~8/31)@40,40000,,40000,35000,1000,2025-08-01 0:03,,2025-08-31,클릭,010-3456-1234,예약완료,미사용,시스템,완전성,2025-08-09
+41267,20250801_RHP1FiUQX3yT,Tripjoy,TrpFsIBC,WLn5z7SFzzco,B,25[B][조이]준성수기 종일권(7/1~8/31)@40,40000,4000,40000,35000,1000,2025-08-01 0:12,2025-07-31 0:12,2025-08-31,조이,010-1234-1234,예약완료,미사용,시스템,유효성(날짜오류),2025-08-09
+41268,20250801_9sToLhNyJkle,Koopmarket,Ko0psv3A,ALK6PcWKdDsH,A,25[A][쿱]준성수기 종일권(7/1~8/31)@36,36000,0,36000,35000,1000,2025-08-01 0:24,,2025-08-31,쿱,010-2345-1234,취소,사용,시스템,유효성(부정이용),2025-08-09
