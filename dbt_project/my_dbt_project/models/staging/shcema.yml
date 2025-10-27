@@ -1,0 +1,179 @@
+version: 2
+
+sources:
+  - name: tables
+    database: tranquil-symbol-467609-a5
+    schema: ticket_ecommerce_data
+    tables:
+      - name: raw_data
+        description: "원본 e-commerce 주문 데이터"
+      - name: barcodes
+        description: "기발행된 barcodes 데이터"
+
+models:
+  - name: stg_orders
+    description: "정제된 주문 데이터(Stagging Layer)"
+    columns:
+      - name: order_id
+        description: "주문 번호"
+        tests:
+          - not_null_custom:
+              name: completeness_order_id_not_null_check
+              store_failures: true
+
+      - name: channel
+        description: "판매 채널"
+        tests:
+          - not_null_custom:
+              name: completeness_channel_not_null_check
+              store_failures: true
+
+      - name: ch_order_id
+        description: "채널 주문 번호"
+        tests:
+          - not_null_custom:
+              name: completeness_ch_order_id_not_null_check
+              store_failures: true
+
+      - name: barcodes
+        description: "바코드"
+        tests:
+          - not_null_custom:
+              name: completeness_barcode_not_null_check
+              store_failures: true
+          - accuracy_custom:
+              name: accuracy_check
+              bar_source_name: tables         
+              bar_table_name: barcodes        
+              bar_column: barcodes
+              store_failures: true
+          - uniqueness_custom:
+              name: uniqueness_check
+              raw_model: stg_raw_data
+              order_status_column: order_status
+              usage_status_column: usage_status
+              store_failures: true
+          - update_custom:
+              name: update_custom_check
+              order_status_column: order_status
+              usage_status_column: usage_status
+              order_id_column: order_id
+              store_failures: true
+
+      - name: attraction
+        description: "시설명"
+        tests:
+          - not_null_custom:
+              name: completeness_attraction_not_null_check
+              store_failures: true
+
+      - name: product
+        description: "상품명"
+        tests:
+          - not_null_custom:
+              name: completeness_product_not_null_check
+              store_failures: true
+
+      - name: price
+        description: "판매가"
+        tests:
+          - not_null_custom:
+              name: completeness_price_not_null_check
+              store_failures: true
+
+      - name: ch_fee
+        description: "채널 수수료"
+        tests:
+          - not_null_custom:
+              name: completeness_ch_fee_not_null_check
+              store_failures: true
+
+      - name: channel_payout
+        description: "채널 정산금"
+        tests:
+          - not_null_custom:
+              name: completeness_channel_payout_not_null_check
+              store_failures: true
+
+      - name: wholesale_price
+        description: "도매가"
+        tests:
+          - not_null_custom:
+              name: completeness_wholesale_price_not_null_check
+              store_failures: true
+
+      - name: net
+        description: "순이익"
+        tests:
+          - not_null_custom:
+              name: completeness_net_not_null_check
+              store_failures: true
+
+      - name: order_date
+        description: "주문 일자"
+        tests:
+          - not_null_custom:
+              name: completeness_order_date_not_null_check
+              store_failures: true
+          - validity_not_future_date:
+              name: validity_not_future_date
+              store_failures: true
+
+      - name: used_at
+        description: "사용 일자"
+        tests:
+          - validity_used_at_after_order_date:
+              name: validity_used_at_after_order_date
+              order_date_column: order_date
+              store_failures: true
+  
+      - name: valid_date
+        description: "유효 일자"
+        tests:
+          - not_null_custom:
+              name: completeness_valid_date_not_null_check
+              store_failures: true
+          - validity_dates_before_valid_date:
+              name: validity_dates_before_valid_date
+              order_date_column: order_date
+              used_at_column: used_at
+              store_failures: true
+
+      - name: name
+        description: "예약자 이름"
+        tests:
+          - not_null_custom:
+              name: completeness_name_not_null_check
+              store_failures: true
+
+      - name: phone
+        description: "예약자 연락처"
+        tests:
+          - not_null_custom:
+              name: completeness_phone_not_null_check
+              store_failures: true
+
+      - name: order_status
+        description: "주문 상태"
+        tests:
+          - not_null_custom:
+              name: completeness_order_status_not_null_check
+              store_failures: true
+          - validity_fraud:
+              name: validity_fraud_check
+              usage_status_column: usage_status
+              store_failures: true
+
+      - name: usage_status
+        description: "사용 상태"
+        tests:
+          - not_null_custom:
+              name: completeness_usage_status_not_null_check
+              store_failures: true
+
+      - name: upload_date
+        description: "데이터가 raw_data에 업로드된 기준 날짜 (stg_orders에서 당일 데이터 필터링에 사용됨)"
+        tests:
+          - not_null_custom:
+              name: completeness_upload_date_not_null_check
+              store_failures: true

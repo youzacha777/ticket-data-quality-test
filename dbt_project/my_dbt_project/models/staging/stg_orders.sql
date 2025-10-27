@@ -1,0 +1,25 @@
+SELECT
+  num,
+  order_id,
+  channel,
+  ch_order_id,
+  barcodes,
+  attraction,
+  product,
+  price,
+  ch_fee,
+  channel_payout,
+  wholesale_price,
+  net,
+  order_date,
+  used_at,
+  valid_date,
+  name,
+  phone,
+  order_status,
+  usage_status,
+  agent,
+  memo,
+  upload_date
+FROM {{ ref('stg_raw_data') }}
+WHERE upload_date = current_date
