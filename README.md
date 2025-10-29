@@ -113,3 +113,4 @@
 ## 10. 참고
 - 시연 영상 링크 : https://www.youtube.com/watch?v=2PLow3evJ5o
 - ![대시보드 이미지](images/dashboard.png)
+- Notion : https://www.notion.so/PRD-234ad6468ffc8044bfe1f9006dca5fec?source=copy_link
